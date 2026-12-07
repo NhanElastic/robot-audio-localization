@@ -56,7 +56,7 @@ Desktop.ini
 datasets/*
 !datasets/.gitkeep
 
-data/
+/data/
 *.wav
 *.flac
 *.mp3
