@@ -1,17 +1,26 @@
+
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "doa-localization"
+name = "robot-audio-localization"
 version = "0.1.0"
-description = "Direction of Arrival sound source localization"
+description = "Noise-robust speech direction-of-arrival estimation"
 requires-python = ">=3.10"
 dependencies = [
-    "numpy",
-    "scipy",
-    "pyroomacoustics",
+    "numpy>=1.26,<3.0",
+    "scipy>=1.11",
+    "pyroomacoustics>=0.7.7",
 ]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
