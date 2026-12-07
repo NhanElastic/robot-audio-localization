@@ -1,8 +1,7 @@
 import numpy as np
 import pytest
 
-from robot_audio_localization.baselines.gcc_phat import gcc_phat
-
+from robot_audio_localization.baselines.gcc_phat.gcc_phat import gcc_phat
 
 def test_gcc_phat_positive_delay():
     rng = np.random.default_rng(42)
