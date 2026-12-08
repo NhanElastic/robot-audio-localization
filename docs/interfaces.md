@@ -42,7 +42,9 @@ direction = [
 ]
 ```
 
-Convert degrees to radians only when required by mathematical or external libraries.
+All project-facing azimuth and elevation values use degrees. Convert to radians
+only inside mathematical or external-library calls. Normalize azimuths to
+`[0, 360)`; angle comparisons use the shortest distance around the circle.
 
 ### 2.2 Audio Convention
 
@@ -58,6 +60,12 @@ Convert degrees to radians only when required by mathematical or external librar
 The audio data must preserve inter-channel time differences and phase information.
 
 Do not independently normalize, resample, or apply phase-altering processing to individual microphone channels.
+
+The Phase 1 experiment reads the target speech from
+`datasets/speech/target.wav` and environmental noise from
+`datasets/noise/interference.wav`. Source WAVs are converted to mono and
+resampled to the array sample rate before room simulation. They are source
+signals, not recordings from the 4-microphone array.
 
 ### 2.3 Units
 
@@ -235,6 +243,38 @@ All evaluation modules must use the same angular error convention.
 Location:
 
 `src/robot_audio_localization/simulation/simulator.py`
+
+The Phase 1 `DOASimulator` is configured with a shared `MicrophoneArray`.
+It requires exactly four microphones on the same plane. To use a different
+planar layout, provide its coordinates and channel order through a different
+`MicrophoneArray`; the simulator takes the sample rate from that configuration.
+
+Its `simulate()` method accepts one target `SoundSource` and zero or more
+interference `SoundSource` objects. Each object describes one mono signal, its
+azimuth and elevation in degrees, and its distance in meters. The room combines
+them into one multichannel recording. This does not change the estimator's
+current single-source output.
+
+`SoundSource` is defined in
+`src/robot_audio_localization/simulation/source.py`. The concrete simulator
+also accepts optional `background_noise` with shape `(n_mics, n_samples)`. It
+is added at the microphone channels after room simulation. Independent noise
+per channel is a simple approximation, not a physically accurate diffuse
+sound field.
+
+The simulator accepts one target source, zero or more interference sources,
+and optional `snr_db`. When set, SNR is measured after room simulation using
+average power across all microphone channels and samples:
+`10 * log10(target_power / total_interference_power)`. The simulator scales
+the combined directional and background interference to achieve that value
+at the microphone array.
+
+Reverberation in the Phase 1 runner is specified as a target RT60. It uses
+Pyroomacoustics `inverse_sabine` with the selected room dimensions to derive
+`energy_absorption` and `max_order`. These are simulation settings, not a
+measurement of the club room; measure the real room before claiming a match.
+`max_order=0` disables reflections, and larger absorption values absorb more
+sound energy.
 
 Defines the common interface for all DOA simulators.
 
@@ -442,6 +482,7 @@ plot_doa_3d(
 This function is reserved for experiments that support 3D direction estimation.
 
 The current Phase 1 experiment focuses on 2D azimuth estimation.
+Azimuth and elevation values passed to this function are in degrees.
 
 ## 7. Experiment Pipeline
 
@@ -532,6 +573,22 @@ Potential extensions:
 - Real ReSpeaker hardware validation.
 
 Phase 2 may extend the simulator and data structures, but existing interfaces should remain backward-compatible whenever possible.
+
+### Phase 1 Speech/Noise Demo Values
+
+The runner starts with an 8 x 6 x 3 m room, target distance 1.5 m, interference
+distance 2 m, target SNR 5 dB, and RT60 0.5 s. These are explicit demo
+conditions, not universal robotics standards or measurements of the club room.
+The runner derives absorption and reflection order from room size and RT60
+using Pyroomacoustics `inverse_sabine`.
+
+The REVERB Challenge (Kinoshita et al., WASPAA 2013,
+[DOI: 10.1109/WASPAA.2013.6701894](https://doi.org/10.1109/WASPAA.2013.6701894))
+is a published benchmark for reverberant speech processing; it motivates
+testing reverberation, but does not make these demo values universal. For a
+real comparison with the club, measure room dimensions and reverberation time
+(see [ISO 3382-2](https://www.iso.org/standard/40979.html)) and test several
+SNR values rather than relying on only 5 dB.
 
 Any breaking interface change must be discussed and documented before implementation.
 
