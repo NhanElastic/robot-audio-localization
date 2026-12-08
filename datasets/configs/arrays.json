@@ -1,0 +1,20 @@
+{
+  "array_id": "respeaker_mic_array_v2",
+  "manufacturer": "Seeed Studio",
+  "microphone_count": 4,
+  "microphone_model": "ST MP34DT01TR-M",
+  "processor": "XMOS XVF-3000",
+  "sample_rate": 16000,
+  "firmware": "6_channels_firmware",
+  "channel_mapping": {
+    "device_channel_1": "MIC1",
+    "device_channel_2": "MIC2",
+    "device_channel_3": "MIC3",
+    "device_channel_4": "MIC4"
+  },
+  "geometry": {
+    "status": "pending_verification",
+    "coordinate_system": "pending",
+    "microphone_positions_m": null
+  }
+}

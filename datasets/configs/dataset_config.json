@@ -1,0 +1,69 @@
+
+{
+  "dataset_name": "robot_doa_synthetic",
+  "version": "1.0",
+
+  "source_dataset": {
+    "name": "VIVOS",
+    "manifest": "datasets/manifests/vivos_manifest.csv",
+    "audio_root": "datasets/vivos/data/vivos",
+    "sample_rate": 16000,
+    "channels": 1,
+    "bit_depth": 16,
+    "format": "wav",
+    "preserve_original": true
+  },
+
+  "target_audio": {
+    "format": "wav",
+    "sample_rate": 16000,
+    "channels": 4,
+    "bit_depth": 16,
+    "channel_order": [
+      "MIC1",
+      "MIC2",
+      "MIC3",
+      "MIC4"
+    ]
+  },
+
+  "microphone_array": {
+    "config": "datasets/configs/arrays.json",
+    "array_id": "respeaker_mic_array_v2",
+    "geometry_status": "pending_verification",
+    "firmware": "6_channels_firmware",
+    "use_raw_microphone_channels": true
+  },
+
+  "label": {
+    "azimuth_unit": "degree",
+    "azimuth_range": [0, 360],
+    "distance_unit": "meter",
+    "snr_unit": "dB",
+    "rt60_unit": "second"
+  },
+
+  "simulation": {
+    "speech_source_count": 1,
+    "sample_rate": 16000,
+    "conditions": [
+      "clean",
+      "noise_only",
+      "reverberation_only",
+      "noise_and_reverberation"
+    ],
+    "azimuth_degrees": null,
+    "distance_meters": null,
+    "snr_levels_db": [-5, 0, 5, 10, 15],
+    "rt60_levels_seconds": [0.2, 0.4, 0.6, 0.8]
+  },
+
+  "split": {
+    "strategy": "speaker_independent",
+    "seed": 42,
+    "inherit_source_split": true,
+    "train_speakers": 37,
+    "validation_speakers": 9,
+    "test_speakers": 19
+  }
+}

@@ -53,13 +53,28 @@ Desktop.ini
 !.env.example
 
 
+# Ignore all dataset contents by default
 datasets/*
-!datasets/.gitkeep
+
+# Keep dataset documentation
+!datasets/README.md
+
+# Keep configurations
+!datasets/configs/
+!datasets/configs/**
+
+# Keep manifests
+!datasets/manifests/
+!datasets/manifests/**
+
+# Keep documentation for speech and noise
 !datasets/speech/
 !datasets/speech/README.md
 !datasets/noise/
 !datasets/noise/README.md
 
+# Keep VIVOS original README only
+datasets/vivos/*
 /data/
 *.wav
 *.flac
