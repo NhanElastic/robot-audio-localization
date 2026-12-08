@@ -2,6 +2,11 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
+from robot_audio_localization.geometry.coordinates import (
+    azimuth_elevation_to_direction,
+    azimuth_to_direction,
+)
+
 
 def plot_doa_2d(mic_positions, results):
     """
@@ -47,11 +52,8 @@ def plot_doa_2d(mic_positions, results):
         true_az, est_az = result
         color = colors[i % len(colors)]
 
-        true_rad = np.deg2rad(true_az)
-        est_rad = np.deg2rad(est_az)
-
-        true_vec = np.array([np.cos(true_rad), np.sin(true_rad)])
-        est_vec = np.array([np.cos(est_rad), np.sin(est_rad)])
+        true_vec = azimuth_to_direction(true_az)[:2]
+        est_vec = azimuth_to_direction(est_az)[:2]
 
         # Ground truth direction
         ax.quiver(
@@ -95,7 +97,7 @@ def plot_doa_2d(mic_positions, results):
 
 
 def plot_doa_3d(mic_positions, results):
-    """Visualize 3D DOA estimation."""
+    """Vẽ kết quả 3D; azimuth và elevation trong results đều tính bằng độ."""
 
     fig = plt.figure(figsize=(10, 8))
     ax = fig.add_subplot(111, projection="3d")
@@ -124,15 +126,8 @@ def plot_doa_3d(mic_positions, results):
         true_az, true_el, est_az, est_el = result
         color = colors[i % len(colors)]
 
-        def direction(az, el):
-            return np.array([
-                np.cos(el) * np.cos(az),
-                np.cos(el) * np.sin(az),
-                np.sin(el),
-            ])
-
-        true_vec = direction(true_az, true_el)
-        est_vec = direction(est_az, est_el)
+        true_vec = azimuth_elevation_to_direction(true_az, true_el)
+        est_vec = azimuth_elevation_to_direction(est_az, est_el)
 
         ax.quiver(
             0, 0, 0,

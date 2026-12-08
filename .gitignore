@@ -55,6 +55,10 @@ Desktop.ini
 
 datasets/*
 !datasets/.gitkeep
+!datasets/speech/
+!datasets/speech/README.md
+!datasets/noise/
+!datasets/noise/README.md
 
 /data/
 *.wav

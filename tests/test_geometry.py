@@ -5,6 +5,7 @@ from robot_audio_localization.geometry.microphone_array import MicrophoneArray
 from robot_audio_localization.geometry.coordinates import (
     normalize_azimuth,
     azimuth_to_direction,
+    azimuth_elevation_to_direction,
     angular_error,
 )
 
@@ -39,6 +40,26 @@ def test_azimuth_convention():
     np.testing.assert_allclose(
         azimuth_to_direction(90),
         [0, 1, 0],
+        atol=1e-6,
+    )
+    np.testing.assert_allclose(
+        azimuth_to_direction(180),
+        [-1, 0, 0],
+        atol=1e-6,
+    )
+    np.testing.assert_allclose(
+        azimuth_to_direction(270),
+        [0, -1, 0],
+        atol=1e-6,
+    )
+    np.testing.assert_allclose(
+        azimuth_elevation_to_direction(450, 0),
+        [0, 1, 0],
+        atol=1e-6,
+    )
+    np.testing.assert_allclose(
+        azimuth_elevation_to_direction(0, 90),
+        [0, 0, 1],
         atol=1e-6,
     )
 
