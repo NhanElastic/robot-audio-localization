@@ -9,7 +9,7 @@ def normalize_azimuth(angle_deg: float) -> float:
 
 def azimuth_to_direction(azimuth_deg: float) -> np.ndarray:
     """
-    Convert azimuth to a 3D unit direction vector.
+    Convert azimuth in degrees to a 3D unit direction vector in the XY plane.
 
     Convention:
         0 degree: +X
@@ -17,13 +17,22 @@ def azimuth_to_direction(azimuth_deg: float) -> np.ndarray:
         180 degree: -X
         270 degree: -Y
     """
-    angle_rad = np.deg2rad(azimuth_deg)
+    return azimuth_elevation_to_direction(azimuth_deg, 0.0)
+
+
+def azimuth_elevation_to_direction(
+    azimuth_deg: float,
+    elevation_deg: float,
+) -> np.ndarray:
+    """Đổi azimuth và elevation theo độ thành vector hướng 3D đơn vị."""
+    azimuth_rad = np.deg2rad(normalize_azimuth(azimuth_deg))
+    elevation_rad = np.deg2rad(elevation_deg)
 
     return np.array(
         [
-            np.cos(angle_rad),
-            np.sin(angle_rad),
-            0.0,
+            np.cos(elevation_rad) * np.cos(azimuth_rad),
+            np.cos(elevation_rad) * np.sin(azimuth_rad),
+            np.sin(elevation_rad),
         ],
         dtype=np.float32,
     )
