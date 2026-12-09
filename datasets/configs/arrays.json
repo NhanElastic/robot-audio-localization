@@ -1,20 +1,35 @@
 {
   "array_id": "respeaker_mic_array_v2",
+  "model": "ReSpeaker Mic Array v2.0",
   "manufacturer": "Seeed Studio",
   "microphone_count": 4,
   "microphone_model": "ST MP34DT01TR-M",
   "processor": "XMOS XVF-3000",
-  "sample_rate": 16000,
+  "board_diameter_m": 0.07,
+  "sample_rate_max_hz": 16000,
   "firmware": "6_channels_firmware",
   "channel_mapping": {
-    "device_channel_1": "MIC1",
-    "device_channel_2": "MIC2",
-    "device_channel_3": "MIC3",
-    "device_channel_4": "MIC4"
+    "0": "processed_audio",
+    "1": "MIC1_raw",
+    "2": "MIC2_raw",
+    "3": "MIC3_raw",
+    "4": "MIC4_raw",
+    "5": "merged_playback"
+  },
+  "coordinate_system": {
+    "origin": "array_center",
+    "x_axis": "right",
+    "y_axis": "up",
+    "z_axis": "normal_to_board",
+    "unit": "meter"
   },
   "geometry": {
-    "status": "pending_verification",
-    "coordinate_system": "pending",
-    "microphone_positions_m": null
+    "status": "cad_extracted",
+    "microphone_positions_m": {
+      "upper_left": [-0.022867, 0.022889, 0.0],
+      "upper_right": [0.022872, 0.022903, 0.0],
+      "lower_left": [-0.022879, -0.022866, 0.0],
+      "lower_right": [0.022860, -0.022837, 0.0]
+    }
   }
 }
