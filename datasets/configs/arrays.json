@@ -1,35 +1,74 @@
 {
   "array_id": "respeaker_mic_array_v2",
-  "model": "ReSpeaker Mic Array v2.0",
   "manufacturer": "Seeed Studio",
-  "microphone_count": 4,
-  "microphone_model": "ST MP34DT01TR-M",
-  "processor": "XMOS XVF-3000",
-  "board_diameter_m": 0.07,
-  "sample_rate_max_hz": 16000,
-  "firmware": "6_channels_firmware",
-  "channel_mapping": {
-    "0": "processed_audio",
-    "1": "MIC1_raw",
-    "2": "MIC2_raw",
-    "3": "MIC3_raw",
-    "4": "MIC4_raw",
-    "5": "merged_playback"
+  "model": "ReSpeaker Mic Array v2.0",
+
+  "hardware": {
+    "microphone_count": 4,
+    "microphone_model": "ST MP34DT01TR-M",
+    "processor": "XMOS XVF-3000",
+    "board_diameter_m": 0.07,
+    "sample_rate_hz": 16000,
+    "firmware": "6_channels_firmware"
   },
   "coordinate_system": {
     "origin": "array_center",
     "x_axis": "right",
     "y_axis": "up",
     "z_axis": "normal_to_board",
-    "unit": "meter"
-  },
-  "geometry": {
-    "status": "cad_extracted",
-    "microphone_positions_m": {
-      "upper_left": [-0.022867, 0.022889, 0.0],
-      "upper_right": [0.022872, 0.022903, 0.0],
-      "lower_left": [-0.022879, -0.022866, 0.0],
-      "lower_right": [0.022860, -0.022837, 0.0]
+    "unit": "meter",
+    "view": "component_side_usb_down",
+    "azimuth_convention": {
+      "0": "right",
+      "90": "up",
+      "180": "left",
+      "270": "down",
+      "range": [0, 360],
+      "rotation": "counterclockwise"
     }
+  },
+
+  "channel_mapping": {
+    "0": "processed_audio",
+    "1": "MIC1",
+    "2": "MIC2",
+    "3": "MIC3",
+    "4": "MIC4",
+    "5": "merged_playback"
+  },
+
+  "microphones": [
+    {
+      "id": "MIC1",
+      "channel": 1,
+      "position": "upper_right",
+      "position_m": [0.022872, 0.022903, 0.0]
+    },
+    {
+      "id": "MIC2",
+      "channel": 2,
+      "position": "upper_left",
+      "position_m": [-0.022867, 0.022889, 0.0]
+    },
+    {
+      "id": "MIC3",
+      "channel": 3,
+      "position": "lower_left",
+      "position_m": [-0.022879, -0.022866, 0.0]
+    },
+    {
+      "id": "MIC4",
+      "channel": 4,
+      "position": "lower_right",
+      "position_m": [0.022860, -0.022837, 0.0]
+    }
+  ],
+
+  "geometry_metadata": {
+    "coordinate_source": "uploaded_STEP_CAD",
+    "coordinate_reference": "package_geometric_centers",
+    "z_assumption": "planar_array",
+    "acoustic_port_offset_verified": false,
+    "status": "provisional_CAD_geometry"
   }
 }
