@@ -2,10 +2,9 @@
 
 Chương trình mong đợi file `datasets/noise/interference.wav`.
 
-Trong workspace hiện tại, file này đã có sẵn: đoạn 10 giây từ kênh `ch01` của
-`PCAFETER_16k.zip`, ở 16 kHz. File WAV không được Git theo dõi để tránh commit
-dữ liệu âm thanh lớn; nếu file chưa có sau khi clone project, hãy tải và trích
-xuất theo hướng dẫn bên dưới.
+File này hiện chưa có trong workspace. Khi thêm điều kiện nhiễu, hãy tải và
+trích xuất một kênh mono 16 kHz theo hướng dẫn bên dưới. File WAV không được
+Git theo dõi để tránh commit dữ liệu âm thanh lớn.
 
 Có thể lấy một WAV mono 16 kHz trong bộ dữ liệu nghiên cứu **DEMAND**. Ví dụ,
 tải [`PCAFETER_16k.zip`](https://zenodo.org/records/1227121/files/PCAFETER_16k.zip?download=1)

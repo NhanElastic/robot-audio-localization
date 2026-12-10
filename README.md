@@ -73,7 +73,7 @@ The research uses multiple data sources for training, validation, and evaluation
 | Dataset | Purpose | Status |
 |---|---|---|
 | VIVOS | Vietnamese speech source for acoustic simulation | Prepared |
-| Synthetic Dataset | Multichannel speech under controlled acoustic conditions | In preparation |
+| Synthetic Dataset | Clean 4-channel pilot; full noise/reverberation conditions pending | Pilot generated |
 | Environmental Noise | Background noise for simulation | To be prepared |
 | LOCATA | Real-world multichannel evaluation | Planned |
 | Self-recorded Robot Dataset | Real-world evaluation using the target microphone array | Planned |
@@ -100,7 +100,7 @@ Initial simulation parameters include:
 | Source distance | 1–3 meters |
 | Azimuth | 0–350°, with 10° intervals |
 
-These are candidate experimental settings and may be adjusted after simulator calibration and microphone geometry verification.
+These are candidate experimental settings and may be adjusted after acoustic simulator calibration.
 
 ## 6. Evaluation Metrics
 

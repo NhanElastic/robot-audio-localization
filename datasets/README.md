@@ -12,7 +12,7 @@ The project uses several data sources for acoustic simulation, model training, a
 |---|---|---|
 | VIVOS | Vietnamese speech source | Prepared |
 | Environmental Noise | Background noise simulation | To be prepared |
-| Synthetic Dataset | Simulated 4-channel recordings | In preparation |
+| Synthetic Dataset | Clean 4-channel pilot; full noise/reverberation conditions pending | Pilot generated |
 | LOCATA | Real-world multichannel evaluation | Planned |
 | Self-recorded Robot Dataset | Real-world evaluation | Planned |
 
@@ -166,7 +166,23 @@ Validation should pass before using the source recordings in the simulation pipe
 
 ## 5. Synthetic Dataset Preparation
 
-The synthetic dataset will be generated from VIVOS speech recordings using an acoustic simulator.
+The clean pilot dataset has been generated from VIVOS using the acoustic simulator.
+
+Generate the clean pilot dataset with:
+
+```powershell
+python scripts/generate_synthetic_dataset.py
+```
+
+By default this selects one utterance per speaker from each speaker-independent
+VIVOS split, simulates azimuths from 0° to 350° at 10° intervals, and uses a
+1.5 m source distance. Output is written to
+`datasets/synthetic/pilot_v1/` with separate train, validation, and test
+manifests. Existing output directories are never overwritten. The generation
+configuration and a shared per-recording gain are recorded with the data.
+The default output already exists in this workspace; choose another
+`--output-dir` to generate a separate copy because existing outputs are not
+overwritten.
 
 The current manifest format can be loaded with `SyntheticDataset`. It reads each WAV lazily,
 preserves the four microphone channels, and returns signals with shape `(4, n_samples)` as
@@ -175,7 +191,7 @@ preserves the four microphone channels, and returns signals with shape `(4, n_sa
 ```python
 from robot_audio_localization.data.synthetic_dataset import SyntheticDataset
 
-dataset = SyntheticDataset("datasets/synthetic/manifests/train.csv")
+dataset = SyntheticDataset("datasets/synthetic/pilot_v1/manifests/train.csv")
 sample = dataset[0]
 print(sample.signals.shape, sample.azimuth_deg)
 ```
@@ -218,22 +234,23 @@ Candidate simulation parameters:
 | SNR | -5, 0, 5, 10, 15 dB |
 | RT60 | 0.2, 0.4, 0.6, 0.8 seconds |
 
-These parameters are preliminary. Final generation must wait for microphone geometry verification and acoustic simulator calibration.
+Microphone geometry is verified. The current pilot uses a direct-path clean condition (`max_order=0`). Reverberant data still requires acoustic simulator calibration; noise conditions also require a selected noise recording.
 
-### 5.3. Planned Directory Structure
+### 5.3. Pilot Directory Structure
 
 ```text
 datasets/
 └── synthetic/
-    ├── train/
-    │   ├── audio/
-    │   └── metadata.csv
-    ├── val/
-    │   ├── audio/
-    │   └── metadata.csv
-    └── test/
+    └── pilot_v1/
         ├── audio/
-        └── metadata.csv
+        │   ├── train/
+        │   ├── val/
+        │   └── test/
+        ├── manifests/
+        │   ├── train.csv
+        │   ├── val.csv
+        │   └── test.csv
+        └── generation_config.json
 ```
 
 Each generated recording should have metadata describing its source utterance, speaker, azimuth, distance, SNR, RT60, noise condition, and data split.
