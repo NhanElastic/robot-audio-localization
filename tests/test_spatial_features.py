@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from robot_audio_localization.features import extract_ipd_covariance
+from robot_audio_localization.features.spatial import extract_ipd_covariance
 
 
 def test_extract_ipd_covariance_shapes_and_hermitian_covariance():
