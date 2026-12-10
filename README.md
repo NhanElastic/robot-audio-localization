@@ -131,7 +131,7 @@ Key configuration:
 
 For DOA estimation, the four raw microphone channels must be extracted from the device output. Processed audio and playback channels must not be treated as individual microphone signals.
 
-The exact physical microphone coordinates and channel-to-position mapping must be verified before generating geometry-dependent training data.
+The physical microphone coordinates, acoustic port offsets, and channel-to-position mapping are verified in `datasets/configs/arrays.json`. Re-verify them if the hardware, firmware, or coordinate convention changes.
 
 Official hardware documentation:
 

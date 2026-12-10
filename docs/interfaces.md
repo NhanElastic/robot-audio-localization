@@ -8,7 +8,7 @@ The purpose is to ensure that different modules can be developed independently w
 
 The initial development focuses on **Phase 1: 2D Direction of Arrival (DOA) estimation using a simulated microphone array**.
 
-The target hardware is the ReSpeaker USB 4-Mic Array v2.0. Until its exact microphone coordinates and channel mapping are verified, the project uses an assumed microphone geometry for development and testing.
+The target hardware is the ReSpeaker USB 4-Mic Array v2.0. Its verified microphone coordinates and channel mapping are recorded in `datasets/configs/arrays.json`.
 
 ## 2. Project Conventions
 
@@ -206,6 +206,25 @@ class DOAResult:
 | `confidence` | `float \| None` | Optional confidence score |
 
 The estimator must return azimuth in degrees using the project's coordinate convention.
+
+### 3.5 SpatialFeatures
+
+Location:
+
+`src/robot_audio_localization/features/spatial.py`
+
+`extract_ipd_covariance()` accepts multichannel signals in the shared
+`(n_mics, n_samples)` layout and returns:
+
+| Field | Shape | Description |
+|---|---|---|
+| `ipd_cos_sin` | `(n_pairs, 2, n_frequencies, n_frames)` | Cosine and sine of pairwise `phase_i - phase_j`; microphone pairs are lexicographically ordered. |
+| `covariance_real_imag` | `(2, n_frequencies, n_mics, n_mics)` | Real and imaginary components of the spatial covariance averaged across STFT frames. |
+| `frequencies_hz` | `(n_frequencies,)` | STFT frequency bins. |
+| `microphone_pairs` | `tuple[(int, int), ...]` | Channel indices associated with each IPD feature pair. |
+
+The STFT uses a Hann window, `nfft` samples, and 50% overlap. IPD is
+represented by cosine and sine to avoid the phase discontinuity at ±π.
 
 ## 4. Module Interfaces
 

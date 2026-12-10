@@ -168,6 +168,22 @@ Validation should pass before using the source recordings in the simulation pipe
 
 The synthetic dataset will be generated from VIVOS speech recordings using an acoustic simulator.
 
+The current manifest format can be loaded with `SyntheticDataset`. It reads each WAV lazily,
+preserves the four microphone channels, and returns signals with shape `(4, n_samples)` as
+`float32` values in the `[-1, 1]` PCM range:
+
+```python
+from robot_audio_localization.data.synthetic_dataset import SyntheticDataset
+
+dataset = SyntheticDataset("datasets/synthetic/manifests/train.csv")
+sample = dataset[0]
+print(sample.signals.shape, sample.azimuth_deg)
+```
+
+The loader checks the manifest labels and declared audio format, then validates the WAV
+sample rate and channel count when each sample is read. It does not independently normalize
+microphone channels.
+
 ### 5.1. Target Audio Format
 
 The generated multichannel recordings must follow this format:
@@ -238,7 +254,7 @@ The dataset and simulation settings are maintained in:
 datasets/configs/dataset_config.json
 ```
 
-The physical microphone coordinates and channel-to-position mapping must be verified before geometry-dependent synthetic data generation.
+The physical microphone coordinates, acoustic port offsets, and channel-to-position mapping are verified in `datasets/configs/arrays.json`. Re-verify them if the hardware, firmware, or coordinate convention changes.
 
 Official documentation:
 

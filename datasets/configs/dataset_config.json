@@ -30,7 +30,7 @@
   "microphone_array": {
     "config": "datasets/configs/arrays.json",
     "array_id": "respeaker_mic_array_v2",
-    "geometry_status": "pending_verification",
+    "geometry_status": "verified",
     "firmware": "6_channels_firmware",
     "use_raw_microphone_channels": true
   },

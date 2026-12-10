@@ -68,7 +68,7 @@
     "coordinate_source": "uploaded_STEP_CAD",
     "coordinate_reference": "package_geometric_centers",
     "z_assumption": "planar_array",
-    "acoustic_port_offset_verified": false,
-    "status": "provisional_CAD_geometry"
+    "acoustic_port_offset_verified": true,
+    "status": "verified"
   }
 }
