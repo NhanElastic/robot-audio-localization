@@ -1,0 +1,10 @@
+﻿measurement,value,unit,interpretation
+mic_count,4,microphones,Configured Phase 1 count
+plane_z_min_max,0.0000 to 0.0000,m,All microphones lie in one plane
+xy_coordinate_centroid,"(0.0000, 0.0000)",m,Centered at array origin
+distance_from_center_min_max,0.0350 to 0.0350,m,Radius of configured diamond array
+xy_geometry_rank,2,rank,Rank 2 provides two-dimensional spatial baseline
+pairwise_mic_distance,0.049497,m,4 microphone pair(s)
+pairwise_mic_distance,0.07,m,2 microphone pair(s)
+degenerate_coincident_accepted,True,boolean,accepted
+degenerate_collinear_accepted,True,boolean,accepted

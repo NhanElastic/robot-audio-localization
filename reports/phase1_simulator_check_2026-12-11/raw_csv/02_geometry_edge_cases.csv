@@ -1,0 +1,9 @@
+﻿case,expected_outcome,actual_outcome,check_status,finding
+configured_four_mic_planar,accepted,accepted,PASS,
+rotated_and_scaled_planar,accepted,accepted,PASS,
+all_four_mics_coincident,"accepted by constructor, but physically degenerate",accepted,GAP_OBSERVED,All microphone coordinates coincide; a DOA estimator has no spatial baseline.
+non_planar_array,rejected,rejected,PASS,ValueError: This simulator requires a planar 4-microphone array
+eight_mics,rejected,rejected,PASS,ValueError: This simulator requires exactly 4 microphones
+mic_positions_outside_room,rejected,rejected,PASS,ValueError: Microphone positions must fit inside room_size
+negative_max_order,rejected,rejected,PASS,ValueError: max_order must be non-negative
+absorption_above_one,rejected,rejected,PASS,ValueError: energy_absorption must be between 0 and 1

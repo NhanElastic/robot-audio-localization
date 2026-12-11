@@ -1,0 +1,5 @@
+﻿test,interference_source_count,background_noise,snr_requested_db,snr_measured_db,absolute_error_db,output_shape,peak_abs_amplitude,wall_seconds,status,note
+directional_interferers,1,no,5.0,5.000000000000004,4.440892098500626e-15,"(4, 58290)",0.33012485041664585,0.8127654999989318,PASS,PCAFETER segment replayed from 1 distinct directions; stress-tests total interference scaling.
+directional_interferers,2,no,5.0,4.999999999999995,5.329070518200751e-15,"(4, 58296)",0.3494223586262972,1.1467173999990337,PASS,PCAFETER segment replayed from 2 distinct directions; stress-tests total interference scaling.
+directional_interferers,3,no,5.0,4.9999999999999964,3.552713678800501e-15,"(4, 58296)",0.35344853153858363,1.3794888999982504,PASS,PCAFETER segment replayed from 3 distinct directions; stress-tests total interference scaling.
+directional_plus_background,1,independent synthetic 4-channel Gaussian,5.0,5.000000000000005,5.329070518200751e-15,"(4, 58290)",0.3474357352325511,,PASS,"Synthetic background is a mixer stress test, not recorded room ambience."

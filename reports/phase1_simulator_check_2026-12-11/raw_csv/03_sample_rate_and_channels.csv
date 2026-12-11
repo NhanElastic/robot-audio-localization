@@ -1,0 +1,8 @@
+﻿check,input_sample_rate_hz,input_channels,loaded_sample_rate_hz,loaded_channels,samples,duration_s,result
+speech_source,48000,2,16000,1,34646,2.165375,pass
+PCAFETER_noise_source,16000,1,16000,1,160000,10.0,pass
+noise_trimmed_to_speech,16000,1,16000,1,34646,2.165375,pass
+simulated_target_channels,16000,1,16000,4,58290,3.643125,pass
+simulated_noise_channels,16000,1,16000,4,58256,3.641,pass
+mixed_channel_lengths_equal,16000,4,16000,4,58290,3.643125,pass
+estimator_rejects_mismatched_sample_rate,48000,4,16000,4,58290,3.643125,rejected: Audio sample rate does not match microphone array sample rate
