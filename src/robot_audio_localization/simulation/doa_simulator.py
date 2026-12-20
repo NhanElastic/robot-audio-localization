@@ -25,7 +25,7 @@ class DOASimulator:
         microphone_array: MicrophoneArray,
         room_size: tuple[float, float, float] = (10.0, 10.0, 10.0),
         max_order: int = 1,
-        energy_absorption: float = 0.3,
+        energy_absorption: float = 0.4,
     ):
         """Tạo phòng mô phỏng và kiểm tra hình học của dàn mic.
 
